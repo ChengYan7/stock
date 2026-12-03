@@ -12,7 +12,7 @@ data/
     manifest.json                           Source repo, commit and fetch time for each file
     index/
       stooq_ndx_daily_close_1985-2022.csv   ^NDX daily close, 1985-10-01 → 2022-02-10 (Stooq)
-      yahoo_ndx_daily_ohlcv_2019-2026.csv   ^NDX daily OHLCV, 2019-01-02 → 2026-11-19 (Yahoo)
+      yahoo_ndx_daily_ohlcv_2019-2026.csv   ^NDX daily OHLCV, 2019-01-02 → 2026-12-02 (Yahoo)
       yahoo_ndx_daily_ohlcv_2019-2026.meta.json
     constituents/
       nasdaq100_constituents.csv            The current 101 constituents (checked 2026-11-15)
@@ -25,7 +25,7 @@ data/
       ndx_forward_daily_separate_2026.csv   Forward P/E on a different method, daily, 2026-08-05 → 2026-11-20 (keep separate)
       historyofmarket_forward_pe.json       The original History of Market file both forward CSVs come from
   processed/
-    ndx_daily.csv                           Merged ^NDX daily series, 1985-10-01 → 2026-11-18, 10,364 rows
+    ndx_daily.csv                           Merged ^NDX daily series, 1985-10-01 → 2026-12-02, 10,373 rows
     oos_trend_errors.csv                    Rolling out-of-sample errors of straight-line extrapolation, from scripts/oos_trend_test.py
 scripts/
   fetch_raw.py                              Re-fetches data/raw/ from public GitHub mirrors
@@ -56,8 +56,9 @@ The environment used for the first pass could only reach GitHub, not Yahoo Finan
 - Year-end closes match published values: 132.29 for 1985, 223.84 for 1989 and 4593.27 for 2015.
 - The dates of the first closes at 20,000 / 23,000 / 26,000 match public records (2024-07-02, 2025-07-17, 2025-10-28); the 2000 peak is 4704.73 on 2000-03-27.
 - Each year has 250–254 trading days (248 in 2001, because of the market closure after 9/11); the longest gap is 7 calendar days, ending 2001-09-17.
-- The last row of the Yahoo file (2026-11-19) was written at 11:33 New York time and is intraday data from before the close. It is dropped from `processed` and left as is in `raw`; the upstream mirror replaces it with the final close on its next daily update.
+- In the 2026-11-19 fetch the last row of the Yahoo file was written at 11:33 New York time, before the close; `build_processed.py` drops a row like that. The 2026-12-03 re-fetch (upstream file written 04:02 New York time, last close 2026-12-02) had replaced it with the final close of 26,517.05, and every earlier row was byte-identical to the previous fetch.
 - New rows 2026-11-12 → 11-18 match QQQ's daily moves to within 3.5 basis points, and the 10 tickers in both constituent datasets have identical closes on the new dates.
+- New rows 2026-11-19 → 12-02 match QQQ's daily moves to within 17 basis points (median 6; the largest gaps are on the volatile days from 11-20 to 12-01, including the 11-27 half-day session). Over the nine days the index rose 0.93% and QQQ 1.02%. QQQ came from the 2026-12-03 snapshot of the constituent dataset's upstream; the constituent files themselves were not re-fetched.
 
 ## Known limitations
 
