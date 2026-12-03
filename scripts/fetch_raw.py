@@ -26,9 +26,10 @@ from pathlib import Path
 RAW_GH = "https://raw.githubusercontent.com"
 
 # Pinned commits. The Stooq file is a closed archive (ends 2022-02-10) and stays
-# on the 2026-11-12 commit; the other two were current on 2026-11-20.
+# on the 2026-11-12 commit; the ^NDX mirror was current on 2026-12-03 (last
+# close 2026-12-02) and the constituent list on 2026-11-20.
 STOOQ_REPO, STOOQ_SHA = "raja-grewal/stooq-commodities", "c97a6147e9239d7bd6b5defddc353fc973972426"
-YAHOO_NDX_REPO, YAHOO_NDX_SHA = "Chief-rich/nasdaq100-data", "7dbc0384b8502137d5b4dc1f368342d3eba55a76"
+YAHOO_NDX_REPO, YAHOO_NDX_SHA = "Chief-rich/nasdaq100-data", "220fbed6281d4c17b65b6826fae9eb836c8e4661"
 CONSTITUENTS_REPO, CONSTITUENTS_SHA = "Gary-Strauss/NASDAQ100_Constituents", "8fe3553eba9d3bebc851d2fe40c3710f5cc6442a"
 # These two are refreshed daily upstream, so "latest" is fetched, not a pinned commit.
 SNAPSHOT_REPO, SNAPSHOT_BRANCH = "sungholee0221-ops/us-market-data", "data"
