@@ -10,12 +10,12 @@
     },
     "index/yahoo_ndx_daily_ohlcv_2019-2026.csv": {
       "repo": "Chief-rich/nasdaq100-data",
-      "commit": "220fbed6281d4c17b65b6826fae9eb836c8e4661",
+      "commit": "9f21b5e903ef1715b6a62f5f26a908d3531a6b6b",
       "path": "data/ndx_daily/history.csv",
       "original_source": "Yahoo Finance (^NDX)",
       "modified": false,
-      "fetched_at_utc": "2026-12-03T22:05:00+00:00",
-      "note": "re-fetched on its own on 2026-12-03 (upstream file written 2026-12-03T09:02:13Z, last close 2026-12-02); the other entries keep the top-level fetch time"
+      "fetched_at_utc": "2026-12-18T11:21:09+00:00",
+      "note": "re-fetched on its own on 2026-12-18 (upstream file written 2026-12-17T14:22:28Z, last close 2026-12-16); the other entries keep the top-level fetch time"
     },
     "constituents/nasdaq100_constituents.csv": {
       "repo": "Gary-Strauss/NASDAQ100_Constituents",
